@@ -9,8 +9,7 @@ namespace Laboratorio_4.Models
 
         public static List<Producto> ObtenerTodos() => _productos;
 
-        public static Producto ObtenerPorId(int id) => _productos.FirstOrDefault(p => p.Id == id);
-
+        public static Producto? ObtenerPorId(int id) => _productos.FirstOrDefault(p => p.Id == id);
         public static void Agregar(Producto p)
         {
             p.Id = _productos.Count > 0 ? _productos.Max(x => x.Id) + 1 : 1;

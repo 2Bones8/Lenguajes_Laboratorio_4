@@ -7,13 +7,13 @@ namespace Laboratorio_4.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "El nombre es obligatorio")]
-        public string Nombre { get; set; }
+        public string Nombre { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "El precio es obligatorio")]
-        [Range(0.01, 999999, ErrorMessage = "El precio debe ser mayor a 0 y menor a 999999")]
+        [Range(0.01, 999999, ErrorMessage = "El precio debe ser mayor a 0")]
         public decimal Precio { get; set; }
 
         [Required(ErrorMessage = "La categoría es obligatoria")]
-        public string Categoria { get; set; }
+        public string Categoria { get; set; } = string.Empty;
     }
 }

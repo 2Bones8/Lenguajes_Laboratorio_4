@@ -35,13 +35,33 @@ namespace Laboratorio_4.Controllers
             return View(p);
         }
 
-        public IActionResult Eliminar(int id) => View(ProductoRepositorio.ObtenerPorId(id));
-
-        [HttpPost, ActionName("Eliminar")]
-        public IActionResult ConfirmarEliminar(int id)
+        [HttpGet]
+        public IActionResult Eliminar(int id)
         {
-            ProductoRepositorio.Eliminar(id);
+            // Buscamos el producto por su ID
+            var producto = ProductoRepositorio.ObtenerPorId(id);
+
+            // Si no existe, mandamos un error 404
+            if (producto == null)
+            {
+                return NotFound();
+            }
+
+            // ¡IMPORTANTE! Debes pasar el objeto 'producto' aquí adentro
+            // Si dejas los paréntesis vacíos (), el @Model en la vista será nulo.
+            return View(producto);
+        }
+
+        // 2. Acción para EJECUTAR la eliminación (POST)
+        [HttpPost]
+        public IActionResult Eliminar(Producto p)
+        {
+            // Ejecutamos la lógica de borrar en el repositorio
+            ProductoRepositorio.Eliminar(p.Id);
+
+            // Redireccionamos al Index como pide el laboratorio
             return RedirectToAction("Index");
         }
+
     }
 }

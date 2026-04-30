@@ -1,0 +1,31 @@
+﻿@model Laboratorio_4.Models.Producto
+
+<div class="card border-danger shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Confirmar Eliminación</h4>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">¿Está seguro de que desea eliminar este producto? Esta acción no se puede deshacer.</p>
+        
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Nombre:</div>
+            <div class="col-sm-8">@Model.Nombre</div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Categoría:</div>
+            <div class="col-sm-8"><span class="badge bg-secondary">@Model.Categoria</span></div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Precio:</div>
+            <div class="col-sm-8 text-danger fw-bold">@Model.Precio.ToString("C")</div>
+        </div>
+
+        <form asp-action="Eliminar" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
+                <button type="submit" class="btn btn-danger">Eliminar Definitivamente</button>
+            </div>
+        </form>
+    </div>
+</div>
